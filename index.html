@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waglan Capital</title>
+<meta name="description" content="Waglan Capital is a single family office in Hong Kong. We invest our own capital only.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2233'/%3E%3Cg transform='translate(32 33) scale(.8) translate(-32 -33)'%3E%3Cpath d='M36.5,15 L51,9.5 L51,20.5 Z' fill='%23f2c14e'/%3E%3Cg fill='%23ebe6da' stroke='%23ebe6da' stroke-width='2' stroke-linejoin='round'%3E%3Cpolygon points='5,51 12,41 20,43 27,33 37,33 44,41 52,43 59,51'/%3E%3Cpath d='M28.5,34 L29.7,20 L34.3,20 L35.5,34 Z'/%3E%3Crect x='28' y='17.5' width='8' height='2.2' rx='1.1'/%3E%3Crect x='29.3' y='12.5' width='5.4' height='5' rx='1'/%3E%3Cpath d='M28.5,12.5 L32,8 L35.5,12.5 Z'/%3E%3C/g%3E%3Crect x='4' y='54.5' width='56' height='3.5' rx='1.75' fill='%23ebe6da'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --sea: #0c2233;
+    --paper: #ebe6da;
+    --muted: #8da2b0;
+    --line: rgba(235, 230, 218, 0.22);
+    --lamp: #f2c14e;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--sea);
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 32px 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .mark { width: 40px; height: 40px; flex: none; }
+
+  .wordmark {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  /* Main: text blocks on both sides of the chart */
+  main {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 460px) 1fr;
+    grid-template-areas:
+      "what   chart who"
+      "notice chart who";
+    column-gap: 48px;
+    row-gap: 40px;
+    align-items: center;
+    padding: 40px 0;
+  }
+
+  .what   { grid-area: what;   align-self: end; }
+  .notice { grid-area: notice; align-self: start; }
+  .who    { grid-area: who; }
+  .chart  { grid-area: chart; text-align: center; }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lamp);
+    margin-bottom: 12px;
+  }
+
+  .block p { max-width: 30ch; }
+
+  .notice p {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .name { font-size: 22px; margin-bottom: 14px; }
+
+  .links {
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  .links li { border-top: 1px solid var(--line); }
+  .links li:last-child { border-bottom: 1px solid var(--line); }
+
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 2px;
+    text-decoration: none;
+  }
+
+  .links a span:last-child { color: var(--muted); }
+
+  .links a:hover span:first-child,
+  .links a:focus-visible span:first-child { color: var(--lamp); }
+
+  .links a:focus-visible { outline: 1px solid var(--lamp); outline-offset: 2px; }
+
+  /* Chart */
+  .chart svg { width: 100%; height: auto; display: block; }
+
+  .beam {
+    transform-box: view-box;
+    transform-origin: 200px 200px;
+    animation: sweep 30s linear infinite;
+  }
+
+  @keyframes sweep { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beam { animation: none; transform: rotate(-24deg); }
+  }
+
+  .chart-label {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  footer {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* Narrow screens: one column */
+  @media (max-width: 860px) {
+    .page { padding: 24px 22px; }
+    main {
+      grid-template-columns: 1fr;
+      grid-template-areas: "what" "chart" "who" "notice";
+      row-gap: 36px;
+      padding: 36px 0;
+    }
+    .what, .notice { align-self: auto; }
+    .chart { max-width: 380px; width: 100%; margin: 0 auto; }
+    .block p { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M36.5,15 L51,9.5 L51,20.5 Z" fill="#f2c14e" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/>
+        <g fill="#ebe6da" stroke="#ebe6da" stroke-width="2" stroke-linejoin="round">
+          <polygon points="5,51 12,41 20,43 27,33 37,33 44,41 52,43 59,51"/>
+          <path d="M28.5,34 L29.7,20 L34.3,20 L35.5,34 Z"/>
+          <rect x="28" y="17.5" width="8" height="2.2" rx="1.1"/>
+          <rect x="29.3" y="12.5" width="5.4" height="5" rx="1"/>
+          <path d="M28.5,12.5 L32,8 L35.5,12.5 Z"/>
+        </g>
+        <rect x="4" y="54.5" width="56" height="3.5" rx="1.75" fill="#ebe6da"/>
+      </svg>
+      <div class="wordmark">Waglan Capital</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block what">
+      <h2>What we do</h2>
+      <p>A single family office in Hong Kong. We invest our own capital only.</p>
+    </section>
+
+    <div class="chart">
+      <svg viewBox="0 0 400 400" role="img" aria-label="A lighthouse on a small island, drawn as a sea chart">
+        <defs>
+          <radialGradient id="beamFill" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="192">
+            <stop offset="0" stop-color="#f2c14e" stop-opacity="0.6"/>
+            <stop offset="1" stop-color="#f2c14e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- range rings -->
+        <g fill="none" stroke="#ebe6da" stroke-opacity="0.28">
+          <circle cx="200" cy="200" r="70"  stroke-dasharray="2 6"/>
+          <circle cx="200" cy="200" r="125" stroke-dasharray="2 6"/>
+          <circle cx="200" cy="200" r="180"/>
+          <circle cx="200" cy="200" r="190" stroke-width="8" stroke-dasharray="1 15.58" stroke-opacity="0.5"/>
+        </g>
+
+        <!-- the light -->
+        <g class="beam">
+          <path d="M200,200 L389.6,170 A192,192 0 0 1 389.6,230 Z" fill="url(#beamFill)"/>
+        </g>
+
+        <!-- island and lighthouse -->
+        <g stroke="#ebe6da" stroke-width="1.5" stroke-linejoin="round" fill="#0c2233">
+          <path d="M150,265 Q170,247 190,249 L210,249 Q232,247 250,265 Z"/>
+          <path d="M195,209 L205,209 L208,249 L192,249 Z"/>
+          <rect x="192" y="205" width="16" height="4"/>
+          <rect x="195" y="195" width="10" height="10"/>
+          <path d="M193,195 L200,187 L207,195 Z"/>
+        </g>
+        <line x1="128" y1="265" x2="272" y2="265" stroke="#ebe6da" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="2.6" fill="#f2c14e"/>
+      </svg>
+      <div class="chart-label">WAGLAN ISLAND · 橫瀾島<br>22°11′N 114°18′E</div>
+    </div>
+
+    <section class="block who">
+      <h2>Who we are</h2>
+      <p class="name">Founded by Haipo Yang.</p>
+      <ul class="links">
+        <li><a href="mailto:admin@waglan.com"><span>Email</span><span>admin@waglan.com</span></a></li>
+        <li><a href="https://x.com/yhaiyang" rel="me noopener"><span>X</span><span>@yhaiyang</span></a></li>
+        <li><a href="https://github.com/haipome/" rel="me noopener"><span>GitHub</span><span>haipome</span></a></li>
+        <li><a href="https://haipo.me" rel="me noopener"><span>Website</span><span>haipo.me</span></a></li>
+      </ul>
+    </section>
+
+    <section class="block notice">
+      <h2>Notice</h2>
+      <p>We do not accept outside capital and do not provide investment services to the public.</p>
+    </section>
+  </main>
+
+  <footer>© Waglan Capital Limited</footer>
+
+</div>
+</body>
+</html>
